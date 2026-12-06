@@ -1,20 +1,19 @@
-# Obsidian second brain
+# obsidian-second-brain-bot
 
 The Telegram bot captures voice memos in a local Obsidian vault. Codex reviews the saved thoughts in chat and applies each proposed topic edit after you approve it.
 
 ## Requirements
 
-Both workflows need a local Obsidian vault and a `config.toml` in this repository. Copy `config.example.toml`, set `vault_path` to the vault's absolute path, and set `thoughts_dir` to a folder path relative to the vault.
+Both workflows use your existing Obsidian vault. Copy `config.example.toml` to `config.toml` in this repository, set `vault_path` to your vault's absolute path, and set `thoughts_dir` to a folder path relative to the vault.
 
-- **Thought review** uses Codex and a `Topics/` folder in the vault. Use Git to record a baseline when trying the sample workflow below.
+- **Thought review** uses Codex and a `Topics/` folder in the vault.
 - **Telegram capture** needs a stable Rust toolchain with Cargo and Rust 2024 edition support, `hex` on `PATH` with a local transcription model selected, and write access to the thoughts folder. You also need network access to the Telegram Bot API, a bot token from BotFather, and your numeric Telegram user ID.
 - **Grok metadata** needs a signed-in Grok CLI (`grok`) and GNU Coreutils `timeout` on `PATH`, plus network access to xAI. Capture can use the local fallback without Grok metadata.
 
 ## Review thoughts
 
-1. Create a disposable vault in Obsidian with `Thoughts/` and `Topics/` folders. Run `git init` in the vault and commit a few sample thoughts and any existing topics as a baseline.
-2. Point `config.toml` at the disposable vault and set `thoughts_dir` to `Thoughts`.
-3. Start Codex from this repository and ask it to review your sample thoughts. Approve individual proposals by ID in the same conversation, for example “Apply proposal 1.”
+1. Start Codex from this repository and ask it to review thoughts in your configured vault. You can name a batch or have Codex review the configured `thoughts_dir`.
+2. Approve individual proposals by ID in the same conversation, for example “Apply proposal 1.”
 
 If you change a proposed topic or source before approving, Codex refreshes the proposal for your approval. Reviewing the same thoughts again skips contributions already reflected in the topic notes.
 
