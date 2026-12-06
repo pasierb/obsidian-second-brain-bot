@@ -19,8 +19,6 @@ use tempfile::NamedTempFile;
 struct Config {
     vault_path: PathBuf,
     thoughts_dir: PathBuf,
-    #[serde(default)]
-    grok_metadata: bool,
     telegram: TelegramConfig,
 }
 
@@ -166,16 +164,11 @@ fn handle_update(
             let audio = telegram.download(&voice)?;
             transcribe(audio.path())
         },
-        |transcript, date, source| {
-            if !config.grok_metadata {
-                return None;
-            }
-            match grok::edit_note(transcript, date, source) {
-                Ok(note) => Some(note),
-                Err(error) => {
-                    eprintln!("Grok metadata unavailable for message {message_id}: {error:#}");
-                    None
-                }
+        |transcript, date, source| match grok::edit_note(transcript, date, source) {
+            Ok(note) => Some(note),
+            Err(error) => {
+                eprintln!("Grok metadata unavailable for message {message_id}: {error:#}");
+                None
             }
         },
     ) {
