@@ -2,6 +2,23 @@
 
 The Telegram bot captures voice memos in a local Obsidian vault. Codex reviews the saved thoughts in chat and applies each proposed topic edit after you approve it.
 
+```mermaid
+sequenceDiagram
+    actor You
+    participant Bot as Telegram bot
+    participant Listener as Local listener
+    participant Model as Local transcription model (hex)
+    participant Vault as Local Obsidian vault
+
+    You->>Bot: Send voice memo
+    Listener->>Bot: Long-poll for new messages
+    Bot-->>Listener: Return voice message update
+    Listener->>Bot: Download memo audio
+    Listener->>Model: Transcribe audio
+    Model-->>Listener: Return transcript
+    Listener->>Vault: Save Markdown note in thoughts_dir
+```
+
 ## Requirements
 
 Both workflows use your existing Obsidian vault. Copy `config.example.toml` to `config.toml` in this repository, set `vault_path` to your vault's absolute path, and set `thoughts_dir` to a folder path relative to the vault.
